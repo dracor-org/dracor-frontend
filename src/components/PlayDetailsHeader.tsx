@@ -53,9 +53,9 @@ export default function PlayDetailsHeader({play, children}: Props) {
     function check() {
       const doc = document.documentElement;
       const max = doc.scrollHeight - window.innerHeight;
-      // eslint-disable-next-line react-x/set-state-in-effect
       setStuck(max > 0 && window.scrollY >= max - 1);
     }
+    // eslint-disable-next-line react-x/set-state-in-effect
     check();
     window.addEventListener('scroll', check, {passive: true});
     window.addEventListener('resize', check);
@@ -66,7 +66,7 @@ export default function PlayDetailsHeader({play, children}: Props) {
   }, []);
 
   return (
-    <div className="text-white bg-primary pt-4 z-[1]">
+    <div className="text-white bg-primary pt-4 z-1">
       <div className="flex gap-8 relative px-4 max-md:flex-col max-md:gap-4">
         <div className="min-w-[36ch] max-w-[50%] max-md:max-w-none">
           <h1 className="text-5xl leading-none underline decoration-secondary-100 decoration-[0.1em] mb-0">
