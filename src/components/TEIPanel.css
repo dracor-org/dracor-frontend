@@ -73,3 +73,11 @@
   border: none;
   border-radius: 0.25rem;
 }
+
+/* Passage shown from the full-text search */
+.tei-frame .search-target {
+  display: block;
+  outline: 2px solid var(--color-secondary-100);
+  outline-offset: 4px;
+  background-color: color-mix(in srgb, var(--color-secondary-100) 25%, white);
+}

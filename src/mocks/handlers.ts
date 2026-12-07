@@ -36,6 +36,23 @@ export const handlers = [
     })
   ),
 
+  // Two hits for any query; tests override this for paging and errors.
+  http.get('*/search', ({request}) => {
+    const url = new URL(request.url);
+    const offset = Number(url.searchParams.get('offset') ?? 0);
+    return HttpResponse.json(fixtures.makeSearchResult(2, offset));
+  }),
+
+  http.get('*/search/facets', ({request}) => {
+    const facet = new URL(request.url).searchParams.get('facet');
+    return HttpResponse.json(fixtures.makeSearchFacets(facet as never));
+  }),
+
+  http.get('*/search/collocations', ({request}) => {
+    const window = Number(new URL(request.url).searchParams.get('window'));
+    return HttpResponse.json({...fixtures.searchCollocations, window});
+  }),
+
   // No Wikidata record by default — AuthorInfo falls back to the plain name.
   http.get('*/wikidata/author/:id', () => notFound()),
 
