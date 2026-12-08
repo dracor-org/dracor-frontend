@@ -27,6 +27,19 @@ export default defineConfig(({mode}) => {
       // Workaround for Vite 8 lightningcss rejecting IE-era CSS hacks used in
       // yasgui. Can probably be removed once yasgui is replaced.
       cssMinify: 'esbuild',
+      rolldownOptions: {
+        onwarn(warning, defaultHandler) {
+          // yasgui bundles Crockford's json2 parser, whose `eval` fallback is
+          // only reached when `JSON.parse` is missing. Harmless; silence it.
+          if (
+            warning.code === 'EVAL' &&
+            warning.id?.includes('@zazuko/yasgui')
+          ) {
+            return;
+          }
+          defaultHandler(warning);
+        },
+      },
     },
     server: {
       open: true,

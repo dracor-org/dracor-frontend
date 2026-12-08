@@ -14,3 +14,8 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - '@dracor/registry@1.16.0 || 1.17.0'
   - '@dracor/react@1.9.0 || 1.10.0 || 1.11.0'
+permissions:
+  '@tanstack/react-router':
+    skills: true
+  '@tanstack/router-plugin':
+    skills: true
