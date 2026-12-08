@@ -14,8 +14,22 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - '@dracor/registry@1.16.0 || 1.17.0'
   - '@dracor/react@1.9.0 || 1.10.0 || 1.11.0'
+overrides:
+  cross-spawn@>=7.0.0 <7.1.1: ^7.1.1
+  dompurify@<3.5.0: ^3.5.0
+  minimatch@>=11.0.6 <=11.0.9: ^11.0.10
+  postcss-selector-parser@<6.1.5: ^6.1.5
+  zod@<4.6.6: ^4.6.6
 permissions:
   '@tanstack/react-router':
     skills: true
   '@tanstack/router-plugin':
     skills: true
+# decode-uri-component is only reached via yasgui -> query-string@6, which
+# require()s it. The patched 0.5.x is ESM-only and breaks that require, and
+# the app ships yasgui's pre-bundled copy anyway, so an override would fix
+# nothing. Revisit when yasgui is upgraded or replaced.
+auditConfig:
+  ignoreGhsas:
+    - GHSA-qr28-fpjm-wq7f
+    - GHSA-vcc3-ghjq-m6fr
