@@ -33,3 +33,6 @@ auditConfig:
   ignoreGhsas:
     - GHSA-qr28-fpjm-wq7f
     - GHSA-vcc3-ghjq-m6fr
+skills:
+  dirs:
+    - .claude/skills
