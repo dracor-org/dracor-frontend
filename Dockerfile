@@ -1,4 +1,7 @@
-FROM node:26-alpine AS build
+# The build stage runs on the platform of the build machine, also when
+# building images for other platforms: its output is the same static files
+# for all of them, and npm crashes under QEMU emulation.
+FROM --platform=$BUILDPLATFORM node:26-alpine AS build
 
 WORKDIR /app
 ENV PATH=/app/node_modules/.bin:$PATH
