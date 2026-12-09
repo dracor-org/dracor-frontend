@@ -388,3 +388,12 @@ nav [role='menu'] {
     flex-wrap: wrap;
   }
 }
+
+/* Words found by the full-text search, in passages and contexts */
+mark.search-hit {
+  background-color: var(--color-secondary-100);
+  color: var(--color-primary);
+  font-weight: 600;
+  padding: 0 0.1em;
+  border-radius: 2px;
+}

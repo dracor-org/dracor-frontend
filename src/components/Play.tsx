@@ -46,9 +46,11 @@ interface Props {
   play: Play;
   metrics?: PlayMetricsData;
   tab?: string;
+  /** Passage to show in the full text, with words to highlight. */
+  passage?: {ref: string; words: string[]};
 }
 
-export default function PlayInfo({play, metrics, tab: rawTab}: Props) {
+export default function PlayInfo({play, metrics, tab: rawTab, passage}: Props) {
   const [chartType, setChartType] = useState('sapogov');
 
   const graph = useMemo(
@@ -100,7 +102,7 @@ export default function PlayInfo({play, metrics, tab: rawTab}: Props) {
       </p>
     );
   } else if (tab === 'text') {
-    tabContent = <TEIPanel url={teiUrl} />;
+    tabContent = <TEIPanel url={teiUrl} passage={passage} />;
     description = (
       <SourceInfo source={play.source} original={play.originalSource} />
     );
