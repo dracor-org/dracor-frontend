@@ -40,6 +40,7 @@ const sitemap: Sitemap = [
         label: 'rdracor',
         href: 'https://github.com/dracor-org/rdracor',
       },
+      {label: 'Full-text search', href: '/search'},
       {label: 'SPARQL', href: '/sparql'},
       {label: 'ezlinavis', href: ezlinavisUrl},
     ],
