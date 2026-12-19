@@ -25,7 +25,6 @@ function ApiDocRoute() {
           // inside the sidebar.
           layoutSwitch={{modern: {showSidebar: true}}}
           hidePoweredBy
-          plainVersion
           configuration={{
             // default to the classic layout for now
             layout: 'classic',

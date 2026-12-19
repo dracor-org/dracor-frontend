@@ -174,8 +174,8 @@ importers:
   .:
     dependencies:
       '@dracor/react':
-        specifier: ^1.11.0
-        version: 1.11.0(@fortawesome/fontawesome-svg-core@7.3.1)(@fortawesome/free-brands-svg-icons@7.3.1)(@fortawesome/free-solid-svg-icons@7.3.1)(@fortawesome/react-fontawesome@3.5.0(@fortawesome/fontawesome-svg-core@7.3.1)(react@19.3.1))(@headlessui/react@2.2.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@scalar/api-reference-react@0.9.106(@oxc-project/types@0.163.0)(esbuild@0.28.2)(lightningcss@1.33.0)(react@19.3.1)(rolldown@1.5.1)(supports-color@9.4.0)(tailwindcss@4.3.5)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.103.1)(yaml@2.9.1))(zod@4.6.7))(@tanstack/react-router@1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@tanstack/react-table@8.21.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(CETEIcean@1.9.5)(react-dom@19.3.1(react@19.3.1))(react-markdown@10.1.0(@types/react@19.3.4)(react@19.3.1)(supports-color@9.4.0))(react@19.3.1)
+        specifier: ^1.12.0
+        version: 1.12.0(@fortawesome/fontawesome-svg-core@7.3.1)(@fortawesome/free-brands-svg-icons@7.3.1)(@fortawesome/free-solid-svg-icons@7.3.1)(@fortawesome/react-fontawesome@3.5.0(@fortawesome/fontawesome-svg-core@7.3.1)(react@19.3.1))(@headlessui/react@2.2.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@scalar/api-reference-react@0.9.106(@oxc-project/types@0.163.0)(esbuild@0.28.2)(lightningcss@1.33.0)(react@19.3.1)(rolldown@1.5.1)(supports-color@9.4.0)(tailwindcss@4.3.5)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.103.1)(yaml@2.9.1))(zod@4.6.7))(@tanstack/react-router@1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@tanstack/react-table@8.21.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(CETEIcean@1.9.5)(react-dom@19.3.1(react@19.3.1))(react-markdown@10.1.0(@types/react@19.3.4)(react@19.3.1)(supports-color@9.4.0))(react@19.3.1)
       '@dracor/registry':
         specifier: 1.17.0
         version: 1.17.0
@@ -501,8 +501,8 @@ packages:
   '@codemirror/view@6.44.3':
     resolution: {integrity: sha512-mPhbIjcKO7ZM87ewSWnpQzatJgteDP9MQ8SFUtn0rluXiCPPot18Cu1PNlcrg+Ckt0+1uO2L0/2HqTC0eboi+g==}
 
-  '@dracor/react@1.11.0':
-    resolution: {integrity: sha512-FHkkQOaxgpE8Cz0SD86oSOqHw5abryd6ms94JGKpNeqgFqzS7ODSdzMFdD6RQvhjYRORprqY7pQ6l01LWZt0Iw==}
+  '@dracor/react@1.12.0':
+    resolution: {integrity: sha512-5pnpbXXxXwPk9Bh2zGq+bEgIDykt707F5Onkxcku4NfdO4pCxT3DY+71ZfI90Lk9Zqv4bsS79e25WsNTX7SUmA==}
     peerDependencies:
       '@fortawesome/fontawesome-svg-core': ^7.2.0
       '@fortawesome/free-brands-svg-icons': ^7.2.0
@@ -4342,7 +4342,7 @@ snapshots:
       style-mod: 4.1.4
       w3c-keyname: 2.2.8
 
-  '@dracor/react@1.11.0(@fortawesome/fontawesome-svg-core@7.3.1)(@fortawesome/free-brands-svg-icons@7.3.1)(@fortawesome/free-solid-svg-icons@7.3.1)(@fortawesome/react-fontawesome@3.5.0(@fortawesome/fontawesome-svg-core@7.3.1)(react@19.3.1))(@headlessui/react@2.2.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@scalar/api-reference-react@0.9.106(@oxc-project/types@0.163.0)(esbuild@0.28.2)(lightningcss@1.33.0)(react@19.3.1)(rolldown@1.5.1)(supports-color@9.4.0)(tailwindcss@4.3.5)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.103.1)(yaml@2.9.1))(zod@4.6.7))(@tanstack/react-router@1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@tanstack/react-table@8.21.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(CETEIcean@1.9.5)(react-dom@19.3.1(react@19.3.1))(react-markdown@10.1.0(@types/react@19.3.4)(react@19.3.1)(supports-color@9.4.0))(react@19.3.1)':
+  '@dracor/react@1.12.0(@fortawesome/fontawesome-svg-core@7.3.1)(@fortawesome/free-brands-svg-icons@7.3.1)(@fortawesome/free-solid-svg-icons@7.3.1)(@fortawesome/react-fontawesome@3.5.0(@fortawesome/fontawesome-svg-core@7.3.1)(react@19.3.1))(@headlessui/react@2.2.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@scalar/api-reference-react@0.9.106(@oxc-project/types@0.163.0)(esbuild@0.28.2)(lightningcss@1.33.0)(react@19.3.1)(rolldown@1.5.1)(supports-color@9.4.0)(tailwindcss@4.3.5)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.103.1)(yaml@2.9.1))(zod@4.6.7))(@tanstack/react-router@1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@tanstack/react-table@8.21.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(CETEIcean@1.9.5)(react-dom@19.3.1(react@19.3.1))(react-markdown@10.1.0(@types/react@19.3.4)(react@19.3.1)(supports-color@9.4.0))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)

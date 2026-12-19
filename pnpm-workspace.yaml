@@ -13,7 +13,7 @@ allowBuilds:
   vue-demi: false
 minimumReleaseAgeExclude:
   - '@dracor/registry@1.16.0 || 1.17.0'
-  - '@dracor/react@1.9.0 || 1.10.0 || 1.11.0'
+  - '@dracor/react@1.12.0'
 overrides:
   cross-spawn@>=7.0.0 <7.1.1: ^7.1.1
   dompurify@<3.5.0: ^3.5.0
