@@ -3271,8 +3271,8 @@ packages:
     resolution: {integrity: sha512-LaNjtRWUBY++zB5nE/NwcaoMylSPk+S+ZHNB1TzdbMJMny6dynpAGt7X/tl/QYq3TIeE6nxHppbo2LGymrG5Pw==}
     engines: {node: '>=10'}
 
-  papaparse@5.7.0:
-    resolution: {integrity: sha512-qBGxg/7Q3Kl9Wfhrz2Z74UnvnHTXLNG6jmKJFeBvP2+y4lV7So+7SR62+Zd47JvdrCkX+nDcnr0ObPzek/+6RA==}
+  papaparse@5.7.2:
+    resolution: {integrity: sha512-yRPSoKeuvndaxIyK7YYBQ0ZA9OvF7DkDIH4PYB5Ro7lUi3nB8hQhqELHlJ1DwyrTa25jORyhyiG0OsN1RbBdhA==}
 
   parent-module@1.0.1:
     resolution: {integrity: sha512-GQ2EWRpQV8/o+Aw8YqtfZZPfNRWZYkbidE9k5rpl/hC3vtHHBfGm2Ifi6qWV+coDGkrUKZAxE3Lot5kcsRlh+g==}
@@ -6136,7 +6136,7 @@ snapshots:
       jquery: 3.7.1
       lodash-es: 4.18.1
       n3: 1.26.0
-      papaparse: 5.7.0
+      papaparse: 5.7.2
 
   CETEIcean@1.9.5: {}
 
@@ -7582,7 +7582,7 @@ snapshots:
     dependencies:
       p-limit: 3.1.0
 
-  papaparse@5.7.0: {}
+  papaparse@5.7.2: {}
 
   parent-module@1.0.1:
     dependencies:
