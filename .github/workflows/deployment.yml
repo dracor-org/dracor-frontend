@@ -15,6 +15,13 @@ on:
       host:
         required: true
         type: string
+      # SPARQL endpoint for the YASGUI page; empty keeps /sparql on the
+      # placeholder. Read at build time, so it can't come from the environment's
+      # variables without exposing the deploy key to the build job.
+      sparql-url:
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -49,6 +56,12 @@ jobs:
           echo "VITE_SITEMAP_URL=/doc/sitemap.json" >> "$GITHUB_ENV"
           echo "VITE_WITH_RAHTZ_PRIZE=yes" >> "$GITHUB_ENV"
           echo "VITE_DRACOR_LEGACY_API=/api/v0" >> "$GITHUB_ENV"
+      - if: inputs.sparql-url != ''
+        env:
+          SPARQL_URL: ${{ inputs.sparql-url }}
+        run: |
+          echo "VITE_WITH_SPARQL=yes" >> "$GITHUB_ENV"
+          echo "VITE_SPARQL_URL=$SPARQL_URL" >> "$GITHUB_ENV"
       - run: pnpm build
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

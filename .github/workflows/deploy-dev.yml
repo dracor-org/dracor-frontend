@@ -11,3 +11,4 @@ jobs:
     with:
       environment: dev
       host: dev.dracor.org
+      sparql-url: https://dev.dracor.org/fuseki/sparql
