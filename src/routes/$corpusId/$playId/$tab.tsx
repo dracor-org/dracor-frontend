@@ -12,7 +12,25 @@ const VALID_TABS = new Set([
 
 const parentRouteApi = getRouteApi('/$corpusId/$playId');
 
+/**
+ * A passage of the full text to show, from the full-text search: `ref` is the
+ * DTS ref of a CitableUnit, `hl` the words to highlight in it, separated by
+ * `|`.
+ */
+interface PassageSearch {
+  ref?: string;
+  hl?: string;
+}
+
+function validateSearch(search: Record<string, unknown>): PassageSearch {
+  const result: PassageSearch = {};
+  if (typeof search.ref === 'string' && search.ref) result.ref = search.ref;
+  if (typeof search.hl === 'string' && search.hl) result.hl = search.hl;
+  return result;
+}
+
 export const Route = createFileRoute('/$corpusId/$playId/$tab')({
+  validateSearch,
   beforeLoad: ({params}) => {
     if (!VALID_TABS.has(params.tab)) {
       throw redirect({
@@ -31,6 +49,14 @@ export const Route = createFileRoute('/$corpusId/$playId/$tab')({
 
 function PlayTabRoute() {
   const {tab} = Route.useParams();
+  const {ref, hl} = validateSearch(Route.useSearch());
   const {play, metrics} = parentRouteApi.useLoaderData();
-  return <PlayInfo play={play} metrics={metrics} tab={tab} />;
+  return (
+    <PlayInfo
+      play={play}
+      metrics={metrics}
+      tab={tab}
+      passage={ref ? {ref, words: hl ? hl.split('|') : []} : undefined}
+    />
+  );
 }

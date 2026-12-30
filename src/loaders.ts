@@ -122,6 +122,200 @@ export function fetchPlayMetrics(
   return apiGet<PlayMetrics>(`/corpora/${corpusId}/plays/${playId}/metrics`);
 }
 
+export type SearchType = 'sp' | 'stage';
+export type SearchSex = 'FEMALE' | 'MALE' | 'UNKNOWN';
+
+/** The filters of a full-text search, as the API takes them. */
+export interface SearchFilters {
+  q?: string;
+  corpus?: string;
+  play?: string;
+  type?: SearchType;
+  sex?: SearchSex;
+  author?: string;
+  title?: string;
+  yearFrom?: number;
+  yearTo?: number;
+  speaker?: string;
+}
+
+export const searchFilterKeys = [
+  'q',
+  'corpus',
+  'play',
+  'type',
+  'sex',
+  'author',
+  'title',
+  'yearFrom',
+  'yearTo',
+  'speaker',
+] as const satisfies readonly (keyof SearchFilters)[];
+
+export interface SearchOccurrence {
+  left: string;
+  match: string;
+  right: string;
+}
+
+export interface SearchSpeaker {
+  id?: string;
+  name?: string;
+  sex?: string;
+}
+
+export interface SearchHit {
+  corpus: string;
+  play: string;
+  id: string;
+  uri: string;
+  title: string;
+  authors: {name: string; wikidataId?: string}[];
+  yearNormalized?: number | null;
+  commit?: string;
+  licence?: string;
+  licenceUrl?: string;
+  type: SearchType;
+  ref: string;
+  citeType: string;
+  segments: {type?: string; head?: string}[];
+  speakers?: SearchSpeaker[];
+  navigation: string;
+  document: string;
+  kwic: SearchOccurrence[];
+}
+
+export interface SearchCorpusState {
+  name: string;
+  uri: string;
+  commit?: string;
+  licence?: string;
+  licenceUrl?: string;
+}
+
+export interface SearchResult {
+  totalHits: number;
+  plays: number;
+  authors: number;
+  offset: number;
+  limit: number;
+  corpora: SearchCorpusState[];
+  hits: SearchHit[];
+}
+
+export type SearchFacet =
+  'corpus' | 'play' | 'author' | 'year' | 'decade' | 'type' | 'sex' | 'speaker';
+
+export interface SearchFacetValue {
+  value: string;
+  label: string;
+  hits: number;
+  words?: number;
+  corpus?: string;
+  play?: string;
+  id?: string;
+  title?: string;
+  authors?: string[];
+  yearNormalized?: number | null;
+  sex?: string;
+}
+
+export interface SearchFacets {
+  facet: SearchFacet;
+  totalHits: number;
+  values: SearchFacetValue[];
+}
+
+export interface SearchCollocations {
+  totalHits: number;
+  sampledHits: number;
+  window: number;
+  collocates: {word: string; count: number; score: number}[];
+}
+
+/** A response of the search API, or the message of a rejected request. */
+export interface SearchResponse<T> {
+  data?: T;
+  error?: string;
+}
+
+/** The URL of a search API endpoint for the filters and further parameters. */
+export function searchUrl(
+  path: '' | '/facets' | '/collocations',
+  filters: SearchFilters,
+  extra: Record<string, string | number | undefined> = {}
+): string {
+  const params = new URLSearchParams();
+  for (const key of searchFilterKeys) {
+    const value = filters[key];
+    if (value !== undefined && value !== '') params.set(key, String(value));
+  }
+  for (const [key, value] of Object.entries(extra)) {
+    if (value !== undefined) params.set(key, String(value));
+  }
+  return `${apiUrl}/search${path}?${params}`;
+}
+
+/**
+ * Get a search API URL. A request the API rejects (Lucene syntax, bad
+ * filter, unknown corpus or play) comes back as `{error}` with the API's
+ * message, so the page can show it next to the form instead of failing the
+ * route.
+ */
+export async function fetchSearchApi<T>(
+  url: string
+): Promise<SearchResponse<T>> {
+  const response = await fetch(url, {headers: {Accept: 'application/json'}});
+  if (response.status === 400 || response.status === 404) {
+    const body = (await response.json().catch(() => ({}))) as {
+      error?: string;
+    };
+    return {error: body.error || `${response.status} ${response.statusText}`};
+  }
+  if (!response.ok) {
+    throw new ApiError(
+      response.status,
+      `${response.status} ${response.statusText}`
+    );
+  }
+  return {data: (await response.json()) as T};
+}
+
+export function fetchSearch(
+  filters: SearchFilters,
+  offset = 0,
+  limit = 20
+): Promise<SearchResponse<SearchResult>> {
+  return fetchSearchApi<SearchResult>(
+    searchUrl('', filters, {limit, offset: offset || undefined})
+  );
+}
+
+export function fetchSearchFacets(
+  filters: SearchFilters,
+  facet: SearchFacet,
+  limit?: number
+): Promise<SearchResponse<SearchFacets>> {
+  return fetchSearchApi<SearchFacets>(
+    searchUrl('/facets', filters, {facet, limit})
+  );
+}
+
+export function fetchSearchCollocations(
+  filters: SearchFilters,
+  window: number
+): Promise<SearchResponse<SearchCollocations>> {
+  return fetchSearchApi<SearchCollocations>(
+    searchUrl('/collocations', filters, {window})
+  );
+}
+
+/** URL of the TEI of a CitableUnit from the DTS Document endpoint. */
+export function dtsDocumentUrl(resource: string, ref: string): string {
+  const params = new URLSearchParams({resource, ref});
+  return `${apiUrl}/dts/document?${params}`;
+}
+
 export interface WikidataAuthorInfo {
   name?: string;
   birthDate?: string;

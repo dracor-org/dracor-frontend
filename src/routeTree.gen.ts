@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SearchRouteImport } from './routes/search'
 import { Route as SparqlRouteImport } from './routes/sparql'
 import { Route as CorpusIdIndexRouteImport } from './routes/$corpusId/index'
 import { Route as CorpusIdPlayIdRouteRouteImport } from './routes/$corpusId/$playId/route'
@@ -24,6 +25,11 @@ import { Route as DocLegacyApiRouteImport } from './routes/doc/legacy.api'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SparqlRoute = SparqlRouteImport.update({
@@ -79,6 +85,7 @@ const DocLegacyApiRoute = DocLegacyApiRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/search': typeof SearchRoute
   '/sparql': typeof SparqlRoute
   '/$corpusId/$playId': typeof CorpusIdPlayIdRouteRouteWithChildren
   '/doc/$slug': typeof DocSlugRoute
@@ -92,6 +99,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/search': typeof SearchRoute
   '/sparql': typeof SparqlRoute
   '/doc/$slug': typeof DocSlugRoute
   '/doc/api': typeof DocApiRoute
@@ -105,6 +113,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/search': typeof SearchRoute
   '/sparql': typeof SparqlRoute
   '/$corpusId/$playId': typeof CorpusIdPlayIdRouteRouteWithChildren
   '/doc/$slug': typeof DocSlugRoute
@@ -120,6 +129,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/search'
     | '/sparql'
     | '/$corpusId/$playId'
     | '/doc/$slug'
@@ -133,6 +143,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/search'
     | '/sparql'
     | '/doc/$slug'
     | '/doc/api'
@@ -145,6 +156,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/search'
     | '/sparql'
     | '/$corpusId/$playId'
     | '/doc/$slug'
@@ -159,6 +171,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SearchRoute: typeof SearchRoute
   SparqlRoute: typeof SparqlRoute
   CorpusIdPlayIdRouteRoute: typeof CorpusIdPlayIdRouteRouteWithChildren
   DocSlugRoute: typeof DocSlugRoute
@@ -176,6 +189,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sparql': {
@@ -266,6 +286,7 @@ const CorpusIdPlayIdRouteRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SearchRoute: SearchRoute,
   SparqlRoute: SparqlRoute,
   CorpusIdPlayIdRouteRoute: CorpusIdPlayIdRouteRouteWithChildren,
   DocSlugRoute: DocSlugRoute,
